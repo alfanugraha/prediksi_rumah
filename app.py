@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
-import joblib
+# import joblib
+import pickle
 
 from babel.numbers import format_currency
 
@@ -10,10 +11,22 @@ st.title("Aplikasi Prediksi Harga Rumah")
 @st.cache_resource
 def load_assets():
   try:
-    model = joblib.load("models/random_forest_regressor_model.pkl")
-    feature_colums = joblib.load("models/feature_columns.pkl")
-    feature_scaler = joblib.load("models/standard_scaler.pkl")
-    price_scaler = joblib.load("models/price_scaler.pkl")
+    #model = joblib.load("models/random_forest_regressor_model.pkl")
+    #feature_colums = joblib.load("models/feature_columns.pkl")
+    #feature_scaler = joblib.load("models/standard_scaler.pkl")
+    #price_scaler = joblib.load("models/price_scaler.pkl")
+    with open("models/random_forest_regressor_model.pkl", 'rb') as file:
+      model = pickle.load(file)
+
+    with open("models/feature_columns.pkl", 'rb') as file:
+      feature_colums = pickle.load(file)
+
+    with open("models/standard_scaler.pkl", 'rb') as file:
+      feature_scaler = pickle.load(file)    
+
+    with open("models/price_scaler.pkl", 'rb') as file:
+      price_scaler = pickle.load(file)
+      
     return model, feature_colums, feature_scaler, price_scaler
   except:
     return None, None, None, None
